@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pinakx-ai.com/sitemap.xml

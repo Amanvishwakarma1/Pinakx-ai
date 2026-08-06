@@ -6,6 +6,8 @@ import { Navbar } from './components/layout/Navbar';
 import { HeroSection } from './components/hero/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { ServicesSection } from './components/sections/ServicesSection';
+import { AiNetworkSection } from './components/sections/AiNetworkSection';
+import { ProcessSection } from './components/sections/ProcessSection';
 import { HorizontalGallerySection } from './components/sections/HorizontalGallerySection';
 import { PortfolioSection } from './components/sections/PortfolioSection';
 import { TestimonialsSection } from './components/sections/TestimonialsSection';
@@ -18,11 +20,11 @@ export const App: React.FC = () => {
   useLenis();
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-[#f8f9fa] selection:bg-[#ff3b30] selection:text-white">
+    <div className="relative min-h-screen bg-[#050505] text-[#FFFFFF] selection:bg-[#5B5FFF] selection:text-white">
       {/* Custom Cursor System */}
       <CustomCursor />
 
-      {/* Cinematic Preloader Sequence */}
+      {/* Cinematic Energy Preloader Sequence */}
       <CinematicLoader />
 
       {/* Glassmorphic Navbar */}
@@ -33,6 +35,8 @@ export const App: React.FC = () => {
         <HeroSection />
         <AboutSection />
         <ServicesSection />
+        <AiNetworkSection />
+        <ProcessSection />
         <HorizontalGallerySection />
         <PortfolioSection />
         <TestimonialsSection />

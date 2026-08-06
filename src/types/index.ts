@@ -25,8 +25,30 @@ export interface Service {
   subtitle: string;
   description: string;
   iconName: string;
+  energyType: 'blue' | 'purple' | 'cyan' | 'indigo' | 'gold';
+  energyColor: string;
   features: string[];
   specs: { label: string; value: string }[];
+}
+
+export interface ProcessStep {
+  step: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  icon: string;
+  color: string;
+  deliverables: string[];
+}
+
+export interface AiNetworkNode {
+  id: string;
+  label: string;
+  category: string;
+  description: string;
+  connections: string[];
+  metric: string;
+  color: string;
 }
 
 export interface FlagshipModel {

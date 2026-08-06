@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Cpu, Eye, Zap, Sparkles, ChevronRight, Check } from 'lucide-react';
+import { Globe, Smartphone, Cpu, Server, Layers, ChevronRight, Check } from 'lucide-react';
 import { SectionHeader } from '../common/SectionHeader';
 import { GlassCard } from '../common/GlassCard';
 import { SERVICES } from '../../constants';
@@ -7,18 +7,35 @@ import { SERVICES } from '../../constants';
 export const ServicesSection: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>(SERVICES[0].id);
 
-  const getIcon = (iconName: string) => {
+  const getIcon = (iconName: string, color: string) => {
     switch (iconName) {
+      case 'Globe':
+        return <Globe className="w-8 h-8" style={{ color }} />;
+      case 'Smartphone':
+        return <Smartphone className="w-8 h-8" style={{ color }} />;
       case 'Cpu':
-        return <Cpu className="w-8 h-8 text-[#ff3b30]" />;
-      case 'Eye':
-        return <Eye className="w-8 h-8 text-[#00f0ff]" />;
-      case 'Zap':
-        return <Zap className="w-8 h-8 text-[#a855f7]" />;
-      case 'Sparkles':
-        return <Sparkles className="w-8 h-8 text-[#22c55e]" />;
+        return <Cpu className="w-8 h-8" style={{ color }} />;
+      case 'Server':
+        return <Server className="w-8 h-8" style={{ color }} />;
+      case 'Layers':
+        return <Layers className="w-8 h-8" style={{ color }} />;
       default:
-        return <Cpu className="w-8 h-8 text-[#ff3b30]" />;
+        return <Globe className="w-8 h-8" style={{ color }} />;
+    }
+  };
+
+  const getCardGlowClass = (energyType: string) => {
+    switch (energyType) {
+      case 'purple':
+        return 'glass-card-purple';
+      case 'cyan':
+        return 'glass-card-cyan';
+      case 'gold':
+        return 'glass-card-gold';
+      case 'blue':
+        return 'glass-card-blue';
+      default:
+        return 'glass-card';
     }
   };
 
@@ -26,46 +43,48 @@ export const ServicesSection: React.FC = () => {
     <section id="services" className="relative py-28 md:py-40 bg-[#050505] bg-grid-pattern bg-noise overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <SectionHeader
-          badge="CAPABILITIES & SPECIFICATIONS"
-          title="AUTONOMOUS COGNITIVE SERVICES"
-          subtitle="Enterprise-grade neural modules designed for ultra-low latency, multi-agent orchestration, and spatial visual rendering."
+          badge="ENERGY SIGNATURE MODULES"
+          title="WORLD-CLASS ENGINEERING CAPABILITIES"
+          subtitle="Modular, production-ready software solutions engineered for extreme performance, security, and global scale."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {SERVICES.map((service, index) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {SERVICES.map((service) => {
             const isExpanded = expandedId === service.id;
             return (
               <GlassCard
                 key={service.id}
-                cursorText="EXPAND"
-                glowColor={index % 2 === 0 ? 'red' : 'cyan'}
-                className="flex flex-col justify-between"
+                cursorText="MODULE"
+                className={`flex flex-col justify-between ${getCardGlowClass(service.energyType)}`}
               >
                 <div>
                   <div className="flex justify-between items-start mb-6">
                     <div className="w-16 h-16 rounded-2xl glass-panel flex items-center justify-center border border-white/10">
-                      {getIcon(service.iconName)}
+                      {getIcon(service.iconName, service.energyColor)}
                     </div>
-                    <span className="font-mono text-xs text-[#55555c] tracking-widest font-bold">
-                      0{index + 1} // CAPABILITY
+                    <span
+                      className="font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded-full border border-white/10 glass-panel font-bold"
+                      style={{ color: service.energyColor }}
+                    >
+                      {service.subtitle}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-bold font-display text-white mb-2">
+                  <h3 className="text-2xl font-bold font-display text-white mb-3">
                     {service.title}
                   </h3>
-                  <p className="font-mono text-xs text-[#00f0ff] uppercase tracking-wider mb-4">
-                    {service.subtitle}
-                  </p>
-                  <p className="text-sm text-[#8e8e93] leading-relaxed mb-6 font-sans">
+                  <p className="text-xs sm:text-sm text-[#BBBBBB] leading-relaxed mb-6 font-sans">
                     {service.description}
                   </p>
 
                   <ul className="space-y-2.5 mb-8">
                     {service.features.map((feature, fIdx) => (
                       <li key={fIdx} className="flex items-center space-x-3 text-xs text-white/80 font-mono">
-                        <span className="w-4 h-4 rounded-full bg-[#ff3b30]/20 flex items-center justify-center shrink-0 border border-[#ff3b30]/40">
-                          <Check className="w-2.5 h-2.5 text-[#ff3b30]" />
+                        <span
+                          className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 border"
+                          style={{ backgroundColor: `${service.energyColor}20`, borderColor: `${service.energyColor}40` }}
+                        >
+                          <Check className="w-2.5 h-2.5" style={{ color: service.energyColor }} />
                         </span>
                         <span>{feature}</span>
                       </li>
@@ -77,7 +96,7 @@ export const ServicesSection: React.FC = () => {
                   <div className="flex space-x-6">
                     {service.specs.map((spec, sIdx) => (
                       <div key={sIdx}>
-                        <div className="font-mono text-[10px] text-[#55555c] uppercase">{spec.label}</div>
+                        <div className="font-mono text-[10px] text-[#777777] uppercase">{spec.label}</div>
                         <div className="font-mono text-xs font-bold text-white">{spec.value}</div>
                       </div>
                     ))}
@@ -85,9 +104,9 @@ export const ServicesSection: React.FC = () => {
 
                   <button
                     onClick={() => setExpandedId(isExpanded ? null : service.id)}
-                    className="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-white hover:text-[#ff3b30] transition-colors"
+                    className="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-white hover:text-[#5B5FFF] transition-colors"
                   >
-                    <ChevronRight className={`w-4 h-4 transform transition-transform duration-300 ${isExpanded ? 'rotate-90 text-[#ff3b30]' : ''}`} />
+                    <ChevronRight className={`w-4 h-4 transform transition-transform duration-300 ${isExpanded ? 'rotate-90 text-[#5B5FFF]' : ''}`} />
                   </button>
                 </div>
               </GlassCard>

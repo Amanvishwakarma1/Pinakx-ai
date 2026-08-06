@@ -57,6 +57,7 @@ export const Navbar: React.FC = () => {
           }`}
         >
           <div className="max-w-7xl mx-auto flex items-center justify-between">
+            {/* Logo */}
             <a
               href="#hero"
               onClick={(e) => {
@@ -64,21 +65,22 @@ export const Navbar: React.FC = () => {
                 scrollToSection('#hero', 'hero');
               }}
               data-cursor="magnetic"
-              data-cursor-text="PINAKX"
+              data-cursor-text="PINAKXAI"
               className="flex items-center space-x-3 group"
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#ff3b30] to-[#00f0ff] p-[1px] shadow-neon transform group-hover:rotate-12 transition-transform duration-300">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#5B5FFF] to-[#00E5FF] p-[1px] shadow-indigo transform group-hover:rotate-12 transition-transform duration-300">
                 <div className="w-full h-full bg-[#050505] rounded-xl flex items-center justify-center">
                   <svg className="w-5 h-5 text-white" viewBox="0 0 100 100" fill="none">
                     <path d="M50 15L85 85H65L50 52L35 85H15L50 15Z" fill="currentColor" />
                   </svg>
                 </div>
               </div>
-              <span className="font-display font-bold text-xl tracking-tighter text-white group-hover:text-[#ff3b30] transition-colors">
-                PINAKX<span className="text-[#ff3b30]">.</span>AI
+              <span className="font-display font-bold text-xl tracking-tighter text-white group-hover:text-[#5B5FFF] transition-colors">
+                PINAK<span className="text-[#5B5FFF]">XAI</span>
               </span>
             </a>
 
+            {/* Desktop Navigation Links */}
             <nav className="hidden lg:flex items-center space-x-1 px-4 py-2 rounded-full glass-panel border border-white/10">
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
@@ -92,13 +94,13 @@ export const Navbar: React.FC = () => {
                     }}
                     data-cursor="magnetic"
                     className={`relative px-4 py-1.5 text-xs font-mono tracking-wider font-medium uppercase transition-colors duration-300 ${
-                      isActive ? 'text-white font-bold' : 'text-[#8e8e93] hover:text-white'
+                      isActive ? 'text-white font-bold' : 'text-[#BBBBBB] hover:text-white'
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="activeTab"
-                        className="absolute inset-0 bg-[#ff3b30]/20 rounded-full border border-[#ff3b30]/40 -z-10"
+                        className="absolute inset-0 bg-[#5B5FFF]/20 rounded-full border border-[#5B5FFF]/40 -z-10"
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -108,15 +110,16 @@ export const Navbar: React.FC = () => {
               })}
             </nav>
 
+            {/* Right Tools */}
             <div className="hidden lg:flex items-center space-x-4">
               <button
                 onClick={toggleSound}
                 data-cursor="magnetic"
                 data-cursor-text={soundEnabled ? 'MUTE' : 'UNMUTE'}
-                className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#8e8e93] hover:text-white hover:border-[#ff3b30]/50 transition-all duration-300"
-                aria-label="Toggle UI Audio"
+                className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#BBBBBB] hover:text-white hover:border-[#5B5FFF]/50 transition-all duration-300"
+                aria-label="Toggle Audio"
               >
-                {soundEnabled ? <Volume2 className="w-4 h-4 text-[#ff3b30]" /> : <VolumeX className="w-4 h-4" />}
+                {soundEnabled ? <Volume2 className="w-4 h-4 text-[#5B5FFF]" /> : <VolumeX className="w-4 h-4" />}
               </button>
 
               <MagneticButton
@@ -130,12 +133,13 @@ export const Navbar: React.FC = () => {
               </MagneticButton>
             </div>
 
+            {/* Mobile Drawer Toggle */}
             <div className="flex lg:hidden items-center space-x-3">
               <button
                 onClick={toggleSound}
-                className="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-[#8e8e93]"
+                className="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-[#BBBBBB]"
               >
-                {soundEnabled ? <Volume2 className="w-4 h-4 text-[#ff3b30]" /> : <VolumeX className="w-4 h-4" />}
+                {soundEnabled ? <Volume2 className="w-4 h-4 text-[#5B5FFF]" /> : <VolumeX className="w-4 h-4" />}
               </button>
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -148,6 +152,7 @@ export const Navbar: React.FC = () => {
         </div>
       </header>
 
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -157,27 +162,27 @@ export const Navbar: React.FC = () => {
             transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-[998] bg-[#050505] bg-grid-pattern bg-noise flex flex-col justify-between p-8 pt-28 lg:hidden"
           >
-            <div className="flex flex-col space-y-6">
+            <div className="flex flex-col space-y-4">
               {NAV_LINKS.map((link, idx) => (
                 <motion.a
                   key={link.id}
                   href={link.href}
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.1 + idx * 0.05 }}
+                  transition={{ delay: 0.1 + idx * 0.04 }}
                   onClick={(e) => {
                     e.preventDefault();
                     scrollToSection(link.href, link.id);
                   }}
-                  className="font-display font-bold text-3xl text-white hover:text-[#ff3b30] transition-colors flex items-center justify-between border-b border-white/10 pb-4"
+                  className="font-display font-bold text-2xl text-white hover:text-[#5B5FFF] transition-colors flex items-center justify-between border-b border-white/10 pb-3"
                 >
                   <span>{link.label}</span>
-                  <span className="font-mono text-xs text-[#55555c]">0{idx + 1}</span>
+                  <span className="font-mono text-xs text-[#777777]">0{idx + 1}</span>
                 </motion.a>
               ))}
             </div>
 
-            <div className="pt-8">
+            <div className="pt-6">
               <MagneticButton
                 size="lg"
                 variant="primary"
